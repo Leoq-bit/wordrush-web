@@ -1,0 +1,15 @@
+# 本地调试 / 临时文件
+_ref/
+*.log
+*.tmp
+.vscode/
+.idea/
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 本项目零依赖、无构建；以下目录若出现请勿提交
+node_modules/
+dist/

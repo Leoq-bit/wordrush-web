@@ -21,7 +21,7 @@
 // [单词, 音标或假名, 释义(带词性), 词性, 例句, 例句翻译]
 ```
 
-- 英语追加到 `js/data-en.js` 对应词书，或新建 `js/data-extra-*.js` 用 `add(词书id, words)` 追加（记得在 `index.html` 里引入）。
+- 英语追加到 `js/data-en.js` 对应词书，或新建 `js/data-extra-*.js` / 扩充 `js/data-more.js`，用 `add(词书id, words)` 追加（记得在 `index.html` 里引入）。
 - 要求：音标/假名准确；释义以词性开头（如 `n.`、`v.`、`adj.`、`n./v.`）；例句自然且包含该词；翻译通顺；同一本词书内释义不重复。
 - 单次 PR 建议 30 条起、按词书/主题分批，方便核对。
 - 改完跑一遍校验脚本（见 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) 第 8 节），确保没有 `MISSING` 和同书重复释义。

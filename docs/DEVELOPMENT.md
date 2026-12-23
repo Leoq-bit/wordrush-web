@@ -18,11 +18,12 @@
 | `js/data-en.js` | 英语 7 本词书（每本 36 词） | `window.WR_BOOKS` |
 | `js/data-ja.js` | 日语 JLPT N5–N1（每级 30 词） | 同上，追加到同一数组 |
 | `js/data-extra.js` | 词库扩充包：英语每本 +30、日语每级 +20 | `add(bookId, words)`，同书去重 |
+| `js/data-more.js` | 精编扩充包：小学 +154（到 220）、大学四级 +1311（到 1377） | `add(bookId, words)`，同书去重 |
 | `js/audio.js` | 音效、芯片风 BGM、TTS 封装 | `window.WRAudio` |
 | `js/world.js` | 2.5D 世界渲染与实体状态机 | `window.WRWorld.World` |
 | `js/app.js` | 主逻辑：首页、学习卡、战斗、SRS、结算、存档 | IIFE，`init()` |
 
-加载顺序（`index.html` 底部）：`data-en.js` → `data-ja.js` → `data-extra.js` → `audio.js` → `world.js` → `app.js`。所有脚本都是普通 `<script>`，`file://` 直接打开也能跑。
+加载顺序（`index.html` 底部）：`data-en.js` → `data-ja.js` → `data-extra.js` → `data-more.js` → `audio.js` → `world.js` → `app.js`。所有脚本都是普通 `<script>`，`file://` 直接打开也能跑。
 
 ## 3. 启动流程（app.js）
 
@@ -132,13 +133,13 @@ init()
 ["happen", "/ˈhæpən/", "v. 发生；恰巧", "v", "Accidents often happen on this wet road at night.", "夜里这条湿路上经常发生事故。"]
 // [单词, 音标或假名, 释义(带词性), 词性, 例句, 例句翻译]
 
-// js/data-extra.js：add(词书id, words)，同书内按 w 去重
+// js/data-extra.js / js/data-more.js：add(词书id, words)，同书内按 w 去重
 ```
 
 校验（改完词库跑一遍）：
 
 ```bash
-node -e "global.window={};['data-en','data-ja','data-extra'].forEach(f=>require('./js/'+f+'.js'));const B=window.WR_BOOKS;let t=0;const K=new Set();for(const b of B){t+=b.words.length;b.words.forEach(w=>{if(!w.w||!w.p||!w.m||!w.ex||!w.exZh)console.log('MISSING',b.id,w.w);K.add(b.lang==='ja'?w.w:w.w.toLowerCase())});console.log(b.id,b.words.length)}console.log('total',t,'unique',K.size)"
+node -e "global.window={};['data-en','data-ja','data-extra','data-more'].forEach(f=>require('./js/'+f+'.js'));const B=window.WR_BOOKS;let t=0;const K=new Set();for(const b of B){t+=b.words.length;b.words.forEach(w=>{if(!w.w||!w.p||!w.m||!w.ex||!w.exZh)console.log('MISSING',b.id,w.w);K.add(b.lang==='ja'?w.w:w.w.toLowerCase())});console.log(b.id,b.words.length)}console.log('total',t,'unique',K.size)"
 ```
 
 ## 9. 音频与朗读（audio.js）

@@ -23,8 +23,7 @@ python -m http.server 8080
 
 | 平台 | 做法 |
 | --- | --- |
-| **GitHub Pages（推荐，自动部署）** | 仓库已带 `.github/workflows/pages.yml`：新建仓库并推送 `main` 分支 → Settings → Pages → Build and deployment → Source 选 **GitHub Actions** → 等 Actions 跑完即可访问 `https://<用户名>.github.io/<仓库名>/` |
-| **GitHub Pages（分支部署）** | Settings → Pages → Source 选 `Deploy from a branch` / `main` / `/ (root)`（与上面的工作流二选一，否则会互相覆盖） |
+| **GitHub Pages（推荐，分支部署）** | 推送 `main` 分支 → Settings → Pages → Build and deployment → Source 选 `Deploy from a branch` / `main` / `/ (root)` → 保存即自动构建，访问 `https://<用户名>.github.io/<仓库名>/` |
 | **Vercel** | 导入仓库，Framework Preset 选 `Other`，Build Command、Output Directory 都留空 → Deploy |
 | **Netlify** | 把本目录拖到 Netlify Drop，或导入仓库后 Build command 留空、Publish directory 填 `.` |
 | **Cloudflare Pages** | 连接仓库，Build command 留空，Build output directory 填 `/` |
@@ -45,7 +44,7 @@ git remote add origin https://github.com/<用户名>/<仓库名>.git
 git push -u origin main
 ```
 
-推送后在仓库 Settings → Pages 把 Source 设为 **GitHub Actions**（仓库自带 `pages.yml`，推送即部署）。仓库名建议用 `word-blade`。
+推送后在仓库 Settings → Pages 把 Source 设为 **Deploy from a branch** → `main` / `/ (root)`，保存即自动部署（本仓库 `Leoq-bit/wordrush-web` 已按此方式启用）。
 
 ## 玩法
 
@@ -87,7 +86,6 @@ wordrush-web/            仓库目录名可任意改
 │   ├── world.js        1280×720 内部分辨率的程序化世界（背景、角色、怪物、Boss、特效）
 │   └── app.js          主逻辑：首页、学习卡、战斗流程、SRS、结算、存档
 ├── docs/DEVELOPMENT.md 开发文档：架构、模块职责、SRS、存档结构、扩展指南
-├── .github/workflows/pages.yml  GitHub Pages 自动部署工作流
 ├── manifest.json       PWA 清单（可添加到主屏幕）
 ├── icon.svg            站点图标
 ├── LICENSE             MIT 许可证

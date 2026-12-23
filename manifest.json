@@ -1,0 +1,13 @@
+{
+  "name": "词刃出击 · Word Blade",
+  "short_name": "词刃出击",
+  "description": "选对词义就出招，连续答对打出连击。边打怪边背英语和日语单词的原创网页小游戏。",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#141d38",
+  "theme_color": "#4fc3f4",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

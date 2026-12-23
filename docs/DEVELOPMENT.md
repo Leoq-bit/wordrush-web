@@ -18,7 +18,7 @@
 | `js/data-en.js` | 英语 7 本词书（每本 36 词） | `window.WR_BOOKS` |
 | `js/data-ja.js` | 日语 JLPT N5–N1（每级 30 词） | 同上，追加到同一数组 |
 | `js/data-extra.js` | 词库扩充包：英语每本 +30、日语每级 +20 | `add(bookId, words)`，同书去重 |
-| `js/data-more.js` | 精编扩充包：小学 +154（到 220）、大学四级 +1311（到 1377） | `add(bookId, words)`，同书去重 |
+| `js/data-more.js` | 精编扩充包：小学 +707（到 773）、大学四级 +1311（到 1377） | `add(bookId, words)`，同书去重 |
 | `js/audio.js` | 音效、芯片风 BGM、TTS 封装 | `window.WRAudio` |
 | `js/world.js` | 2.5D 世界渲染与实体状态机 | `window.WRWorld.World` |
 | `js/app.js` | 主逻辑：首页、学习卡、战斗、SRS、结算、存档 | IIFE，`init()` |

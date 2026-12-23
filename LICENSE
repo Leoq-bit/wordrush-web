@@ -19,3 +19,22 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+Third-party data notices
+
+This Software includes MIT-licensed vocabulary data in `js/data-cet4-mit.js`:
+
+1. CET-4 word forms, phonetics, definitions and example sentences derived from
+   che59064-spec/cet4-workbench (https://github.com/che59064-spec/cet4-workbench),
+   under the MIT License:
+   Copyright (c) 2026 che59064-spec (Chen Ruijie)
+
+2. Supplemental phonetics adapted from Li66-LANG/xiaogui-cet4
+   (https://github.com/Li66-LANG/xiaogui-cet4), under the MIT License:
+   Copyright (c) 2026 Li66-LANG
+
+The above MIT License terms apply to those third-party portions as well; their
+respective copyright notices and this permission notice are included here in
+accordance with the MIT License.

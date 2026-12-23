@@ -1,5 +1,13 @@
 # 更新日志
 
+## v1.2.0 — 2026-12-23
+
+### 大学四级词库补齐到大纲规模
+- 新增 `js/data-cet4-mit.js`，引入 MIT 开源大学四级大纲词库并与自建词条合并去重：大学四级 `en-cet4` 从 1377 增至 **4562 词**，覆盖 CET-4 大纲规模；仅保留音标、释义、例句、翻译齐全的条目（跳过 112 条字段不全的记录）。
+- 数据来自 [che59064-spec/cet4-workbench](https://github.com/che59064-spec/cet4-workbench)（MIT）与 [Li66-LANG/xiaogui-cet4](https://github.com/Li66-LANG/xiaogui-cet4)（MIT，音标补充）；已在 `LICENSE` 的 `Third-party data notices` 与 `README.md`「词库来源」中保留原作者署名与许可声明。
+- 全库从 2730 条增至 **5915 个词条（5189 个唯一词）**，书内重复 0、英语字段缺失 0。
+- 同步更新 `CONTRIBUTING.md`、`docs/DEVELOPMENT.md` 中关于第三方 MIT 词库与加载顺序的说明。
+
 ## v1.1.0 — 2026-12-23
 
 ### 词库扩充

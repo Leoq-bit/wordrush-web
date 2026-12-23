@@ -18,12 +18,15 @@
 | `js/data-en.js` | 英语 7 本词书（每本 36 词） | `window.WR_BOOKS` |
 | `js/data-ja.js` | 日语 JLPT N5–N1（每级 30 词） | 同上，追加到同一数组 |
 | `js/data-extra.js` | 词库扩充包：英语每本 +30、日语每级 +20 | `add(bookId, words)`，同书去重 |
-| `js/data-more.js` | 精编扩充包：小学 +707（到 773）、大学四级 +1311（到 1377） | `add(bookId, words)`，同书去重 |
+| `js/data-more.js` | 精编扩充包：小学 +707（到 773）、大学四级手写扩充 | `add(bookId, words)`，同书去重 |
+| `js/data-cet4-mit.js` | 大学四级大纲词库（MIT 开源数据导入，合并去重后到 4562） | `add(bookId, words)`，同书去重 |
 | `js/audio.js` | 音效、芯片风 BGM、TTS 封装 | `window.WRAudio` |
 | `js/world.js` | 2.5D 世界渲染与实体状态机 | `window.WRWorld.World` |
 | `js/app.js` | 主逻辑：首页、学习卡、战斗、SRS、结算、存档 | IIFE，`init()` |
 
-加载顺序（`index.html` 底部）：`data-en.js` → `data-ja.js` → `data-extra.js` → `data-more.js` → `audio.js` → `world.js` → `app.js`。所有脚本都是普通 `<script>`，`file://` 直接打开也能跑。
+加载顺序（`index.html` 底部）：`data-en.js` → `data-ja.js` → `data-extra.js` → `data-more.js` → `data-cet4-mit.js` → `audio.js` → `world.js` → `app.js`。所有脚本都是普通 `<script>`，`file://` 直接打开也能跑。
+
+导入第三方词库时，须确认许可兼容（本项目为 MIT），在 `LICENSE` 的 `Third-party data notices` 和 `README.md`「词库来源」保留原作者署名与许可声明，并只保留 `w/p/m/pos/ex/exZh` 齐全的条目、按词形去重（见 `js/data-cet4-mit.js` 头部与末尾逻辑）。
 
 ## 3. 启动流程（app.js）
 
@@ -139,7 +142,7 @@ init()
 校验（改完词库跑一遍）：
 
 ```bash
-node -e "global.window={};['data-en','data-ja','data-extra','data-more'].forEach(f=>require('./js/'+f+'.js'));const B=window.WR_BOOKS;let t=0;const K=new Set();for(const b of B){t+=b.words.length;b.words.forEach(w=>{if(!w.w||!w.p||!w.m||!w.ex||!w.exZh)console.log('MISSING',b.id,w.w);K.add(b.lang==='ja'?w.w:w.w.toLowerCase())});console.log(b.id,b.words.length)}console.log('total',t,'unique',K.size)"
+node -e "global.window={};['data-en','data-ja','data-extra','data-more','data-cet4-mit'].forEach(f=>require('./js/'+f+'.js'));const B=window.WR_BOOKS;let t=0;const K=new Set();for(const b of B){t+=b.words.length;const s=new Set();b.words.forEach(w=>{if(!w.w||!w.p||!w.m||!w.ex||!w.exZh)console.log('MISSING',b.id,w.w);const k=b.lang==='ja'?w.w:w.w.toLowerCase();if(s.has(k))console.log('DUP',b.id,w.w);s.add(k);K.add(k)});console.log(b.id,b.words.length)}console.log('total',t,'unique',K.size)"
 ```
 
 ## 9. 音频与朗读（audio.js）
